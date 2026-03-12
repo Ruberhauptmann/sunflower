@@ -4,7 +4,7 @@ baseURL = "https://example.com"
 title = "Sunflower Example Site"
 ignoreFiles = []
 
-copyright = "Copyright © 2025, Leon N. Cooper, all rights reserved."
+copyright = "Copyright © 2026, Leon N. Cooper, all rights reserved."
 
 [pagination]
   pagerSize = 6
