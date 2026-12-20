@@ -1,26 +1,26 @@
 {{ define "main" }}
 
-{{ $hero := (resources.Get .Site.Params.hero).Fill "1000x800 q100 webp" }}
-<div class="hero min-h-screen bg-center bg-cover" style="background-image: url('{{ $hero.Permalink }}')">
-    <div class="hero-overlay bg-opacity-60"></div>
-    <div class="hero-content text-center text-neutral-content p-8 mx-4 backdrop-blur-xl">
-        <div class="flex flex-wrap gap-4 justify-center">
+{{ $hero := (resources.Get .Site.Params.hero).Fill "1600x1200 q85 webp" }}
+<div class="botanical-hero min-h-screen" style="background-image: url('{{ $hero.RelPermalink }}')">
+    <div class="botanical-hero-overlay"></div>
+    <div class="botanical-hero-content">
+        <div class="botanical-hero-copy">
             {{ if .Site.Params.profile }}
-            {{ $profileimage := (resources.Get .Site.Params.profile).Fill "320x320 q100 webp" }}
-            <span class="h-80">
-                <img class="mask mask-circle object-cover h-80 aspect-square" alt="Profile image" src="{{ $profileimage.Permalink }}"/>
-            </span>
+            {{ $profileimage := (resources.Get .Site.Params.profile).Fill "480x600 q85 webp" }}
+            <figure class="botanical-portrait">
+                <img class="object-cover" alt="Profile image" src="{{ $profileimage.RelPermalink }}"/>
+            </figure>
             {{ end }}
-            <div class="max-w-md">
-                <h1 class="text-5xl font-bold">{{ .Site.Title }}</h1>
-                <p class="py-3">{{ .Site.Params.Abstract }}</p>
-                <ul class="menu menu-horizontal bg-transparent rounded-box">
-                    {{ if .Site.Params.social.email.link }}<li><a href="mailto:{{ .Site.Params.social.email.link }}" target="_blank" class="tooltip tooltip-right" data-tip="Email" aria-label="Send me an email"><i class="fa-solid fa-envelope fa-2x" aria-hidden="true"></i></a></li>{{ end }}
-                    {{ if .Site.Params.social.github.link }}<li><a href="{{ .Site.Params.social.github.link }}" target="_blank" class="tooltip tooltip-right" data-tip="Github" aria-label="Go to my Github page"><i class="fa-brands fa-github fa-2x" aria-hidden="true"></i></a></li>{{ end }}
-                    {{ if .Site.Params.social.linkedin.link }}<li><a href="{{ .Site.Params.social.linkedin.link }}" target="_blank" class="tooltip tooltip-right" data-tip="LinkedIn" aria-label="Go to my LinkedIn"><i class="fa-brands fa-linkedin fa-2x" aria-hidden="true"></i></a></li>{{ end }}
-                    {{ if .Site.Params.social.bgg.link }}<li><a href="{{ .Site.Params.social.bgg.link }}" target="_blank" class="tooltip tooltip-right" data-tip="BoardGameGeek" aria-label="Go to my BGG page"><i class="fa-solid fa-chess-board fa-2x" aria-hidden="true"></i></a></li>{{ end }}
-                    {{ if .Site.Params.cv.download }}<li><a href="{{ .Site.Params.cv.download }}" target="_blank" class="tooltip tooltip-right" data-tip="CV" aria-label="Download my CV"><i class="fa-solid fa-file-pdf fa-2x" aria-hidden="true"></i></a></li>{{ end }}
-                    {{ if .Site.Params.social.gpg.link }}<li><a href="{{ .Site.Params.social.gpg.link }}" target="_blank" class="tooltip tooltip-right" data-tip="GPG key" aria-label="Download my GPG key"><i class="fa-solid fa-key fa-2x" aria-hidden="true"></i></a></li>{{ end }}
+            <div class="botanical-hero-text">
+                <h1 class="botanical-hero-title">{{ .Site.Title }}</h1>
+                <p class="botanical-hero-abstract">{{ .Site.Params.Abstract }}</p>
+                <ul class="botanical-social-links">
+                    {{ if .Site.Params.social.email.link }}<li><a href="mailto:{{ .Site.Params.social.email.link }}">Email</a></li>{{ end }}
+                    {{ if .Site.Params.social.github.link }}<li><a href="{{ .Site.Params.social.github.link }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>{{ end }}
+                    {{ if .Site.Params.social.linkedin.link }}<li><a href="{{ .Site.Params.social.linkedin.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>{{ end }}
+                    {{ if .Site.Params.social.bgg.link }}<li><a href="{{ .Site.Params.social.bgg.link }}" target="_blank" rel="noopener noreferrer">BoardGameGeek</a></li>{{ end }}
+                    {{ if .Site.Params.cv.download }}<li><a href="{{ .Site.Params.cv.download }}" target="_blank" rel="noopener noreferrer">Download CV</a></li>{{ end }}
+                    {{ if .Site.Params.social.gpg.link }}<li><a href="{{ .Site.Params.social.gpg.link }}">GPG key</a></li>{{ end }}
                 </ul>
             </div>
         </div>
@@ -28,27 +28,24 @@
 </div>
 
 {{ if in .Site.Params.homepageSections "posts" }}
-<article class="max-w-screen-lg mx-auto my-5 px-6">
-    <h2 class="text-3xl font-bold">Recent posts</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2">
+<article class="max-w-screen-lg mx-auto my-5 px-6 botanical-posts">
+    <h2 class="text-3xl font-bold botanical-section-title">Recent posts</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
         {{ $paginator := .Paginate (where site.RegularPages "Type" "in" site.Params.mainSections) 6 }}
         {{ range $index, $element := $paginator.Pages }}
         {{ if $element.Params.image }}
-        <div class="card bg-secondary shadow-xl">
-            <div class="card-body w-full text-secondary-content flex flex-col justify-between p-4">
-                <div>
-                    {{ partial "postmeta.html" $element }}
-                </div>
-                <figure class="w-full p-0 md:p-2"><img class="border-primary border-2 object-cover w-full h-64 rounded-xl" loading="lazy" src="{{ .Permalink}}{{ .Params.image }}" alt="Preview" /></figure>
+        {{ $image := ($element.Resources.Get $element.Params.image).Resize "800x q85 webp" }}
+        <div class="botanical-post-card">
+            <div class="botanical-card-body">
+                <div>{{ partial "postmeta.html" $element }}</div>
+                <figure class="botanical-post-figure"><img class="botanical-post-image" loading="lazy" src="{{ $image.RelPermalink }}" alt="{{ $element.Title }}" /></figure>
             </div>
         </div>
         {{ else }}
-        <div class="card bg-secondary shadow-xl">
-            <div class="card-body text-secondary-content p-4">
-                <div>
-                    {{ partial "postmeta.html" $element }}
-                </div>
-                <p class="line-clamp-3 text-justify">{{ $element.Summary }}</p>
+        <div class="botanical-post-card">
+            <div class="botanical-card-body">
+                <div>{{ partial "postmeta.html" $element }}</div>
+                <p class="line-clamp-3 text-justify botanical-summary">{{ $element.Summary }}</p>
             </div>
         </div>
         {{ end }}
@@ -58,12 +55,18 @@
 {{ end }}
 
 {{ if in .Site.Params.homepageSections "boardgames" }}
-<article class="max-w-screen-lg mx-auto my-5 px-6">
-    <h2 class="text-3xl font-bold">{{ .Site.Params.bgg_title }}</h2>
+<article class="max-w-screen-lg mx-auto my-5 px-6 botanical-posts botanical-bgg">
+    <div class="botanical-bgg-header">
+        <div>
+            <p class="botanical-bgg-kicker">BoardGameGeek / Recent plays</p>
+            <h2 class="text-3xl font-bold botanical-section-title">{{ .Site.Params.bgg_title }}</h2>
+        </div>
+        <a class="botanical-bgg-profile" href="https://boardgamegeek.com/profile/{{ .Site.Params.bgg_username }}/" target="_blank" rel="noopener noreferrer">View profile ↗</a>
+    </div>
 
-    <script language="javascript" src="https://boardgamegeek.com/jswidget.php?username={{ .Site.Params.bgg_username}}&numitems=6&text=title&images=medium&show=recentplays&imagesonly=1&imagepos=left&showplaydate=0&domains%5B%5D=boardgame"></script>
-    <!-- Hidden classes for Tailwind compilation -->
-    <div class="hidden"><div class="BGGwrapper"></div><div class="BGGitem"></div><div class="BGGprovided"><div class="BGGtitle"></div></div></div>
+    <div class="botanical-bgg-widget">
+        <script language="javascript" src="https://boardgamegeek.com/jswidget.php?username={{ .Site.Params.bgg_username}}&numitems=6&text=title&images=large&show=recentplays&imagesonly=1&imagepos=left&showplaydate=0&domains%5B%5D=boardgame"></script>
+    </div>
 </article>
 {{ end }}
 

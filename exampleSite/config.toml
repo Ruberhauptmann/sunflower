@@ -1,5 +1,5 @@
 theme = "sunflower"
-languageCode = "en-us"
+locale = "en-us"
 baseURL = "https://example.com"
 title = "Sunflower Example Site"
 ignoreFiles = []
@@ -14,11 +14,13 @@ copyright = "Copyright © 2026, Leon N. Cooper, all rights reserved."
   hero = "hero.jpg"
   profile = "profile.png"
   mainSections = ["projects", "blog"]
-  homepageSections = ["posts"]
+  homepageSections = ["posts", "boardgames"]
   abstract = """
     This is a site showing the capacities of the sunflower theme for hugo.
   """
   impressum = "impressum"
+  bgg_username = "ourkindofart"
+  bgg_title = "Last boardgames played"
 
 [params.social.email]
   link = "#email"
@@ -64,3 +66,6 @@ date = ['date_finished', ':default']
   name = "About"
   url = "/about"
   weight = 0
+
+[security.node.permissions]
+allowRead = ['.', '..']

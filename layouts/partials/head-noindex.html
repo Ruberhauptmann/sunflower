@@ -1,6 +1,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f3ea">
+    {{ partial "theme-script.html" . }}
     <meta name="robots" content="noindex">
     <title>{{ block "title" . }}
         {{- .Title }} - {{ .Site.Title -}}
@@ -20,7 +22,4 @@
 
     <link rel="apple-touch-icon" href="/{{ .Site.Params.Favicon }}">
     <link rel="icon" type="image/png" href="/{{ .Site.Params.Favicon }}">
-    <script defer src="/js/brands.min.js"></script>
-    <script defer src="/js/solid.min.js"></script>
-    <script defer src="/js/fontawesome.min.js"></script>
 </head>

@@ -1,55 +1,30 @@
-<ul>
-    {{ if .Site.Data.education.en.current }}
-    {{ range sort .Site.Data.education.en.current "date" "desc" }}
-    <li class="my-2">
-        <ul>
-            <li><span class="font-light">since {{ time.Format "01/2006" .date }}</span></li>
-            <li><span class="font-semibold">{{ .name }}</span>, {{ .institution }} ({{ .location }})</li>
-            {{ if or (.notes) (.grade) }}
-            {{ if .notes }}
-            <li>
-                <div class="w-full">
-                    <ul class="list-disc list-inside">
-                        {{ range .notes }}
-                        <li>{{ . }}</li>
-                        {{ end }}
-                    </ul>
-                </div>
-            </li>
-            {{ end }}
-            <li>
-                {{ if .grade }}Final grade: {{ .grade }} (expected){{ end }}
-            </li>
-            {{ end }}
-        </ul>
-    </li>
-    {{ end }} {{ end }}
+{{ $education := hugo.Data.education.en }}
+<div class="botanical-cv-entries">
+    {{ if $education.current }}
+        {{ range sort $education.current "date" "desc" }}
+        <article class="botanical-cv-entry">
+            <div class="botanical-cv-date">Since <time datetime="{{ time.Format "2006-01" .date }}">{{ time.Format "Jan 2006" .date }}</time></div>
+            <div class="botanical-cv-entry-body">
+                <h3>{{ .name }}</h3>
+                <p class="botanical-cv-entry-place">{{ .institution }}{{ with .location }} · {{ . }}{{ end }}</p>
+                {{ with .notes }}<ul class="botanical-cv-notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+                {{ with .grade }}<p class="botanical-cv-grade">Expected grade: {{ . }}</p>{{ end }}
+            </div>
+        </article>
+        {{ end }}
+    {{ end }}
 
-    {{ if .Site.Data.education.en.former }}
-    {{ range sort .Site.Data.education.en.former "date" "desc" }}
-    <li class="my-2">
-        <ul>
-            <li><span class="font-light">{{ time.Format "01/2006" .date }}</span></li>
-            <li><span class="font-semibold">{{ .name }}</span>, {{ .institution }} ({{ .location }})</li>
-            {{ if or (.notes) (.grade) }}
-            {{ if .notes }}
-            <li>
-                <div class="w-full">
-                    <ul class="list-disc list-inside">
-                        {{ range .notes }}
-                        <li>{{ . }}</li>
-                        {{ end }}
-                    </ul>
-                </div>
-            </li>
-            {{ end }}
-            {{ if .grade }}
-            <li>
-                Final grade: {{ .grade }}
-            </li>
-            {{ end }}
-            {{ end }}
-        </ul>
-    </li>
-    {{ end }} {{ end }}
-</ul>
+    {{ if $education.former }}
+        {{ range sort $education.former "date" "desc" }}
+        <article class="botanical-cv-entry">
+            <div class="botanical-cv-date"><time datetime="{{ time.Format "2006-01" .date }}">{{ time.Format "Jan 2006" .date }}</time></div>
+            <div class="botanical-cv-entry-body">
+                <h3>{{ .name }}</h3>
+                <p class="botanical-cv-entry-place">{{ .institution }}{{ with .location }} · {{ . }}{{ end }}</p>
+                {{ with .notes }}<ul class="botanical-cv-notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+                {{ with .grade }}<p class="botanical-cv-grade">Final grade: {{ . }}</p>{{ end }}
+            </div>
+        </article>
+        {{ end }}
+    {{ end }}
+</div>

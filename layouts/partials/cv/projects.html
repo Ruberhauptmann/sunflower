@@ -1,13 +1,14 @@
-<ul>
-    {{ if .Site.Data.technical_skills.en }}
-    {{ range .Site.Data.projects.en }}
-    <li><span class="font-semibold">{{ .name }}</span> ({{ $len := len .technologies }}{{ range $i, $e := .technologies }}{{ $e }}{{ if ne (add $i 1) $len }}, {{ end }}{{ end }})<br>
-        <a href="https://{{ .link }}">{{ .link }}</a>
-        <ul class="list-disc list-inside">
-            {{ range .notes }} 
-            <li>{{ . }}</li>
-            {{ end }}
-        </ul>
-    </li>
-    {{ end }} {{ end }}
-</ul>
+{{ $projects := hugo.Data.projects.en }}
+<div class="botanical-cv-entries">
+    {{ range $projects }}
+    <article class="botanical-cv-entry botanical-cv-entry-project">
+        <div class="botanical-cv-entry-body">
+            <h3>{{ .name }}</h3>
+            {{ $technologies := .technologies }}
+            {{ if $technologies }}<p class="botanical-cv-technologies">{{ range $i, $technology := $technologies }}{{ $technology }}{{ if ne (add $i 1) (len $technologies) }}, {{ end }}{{ end }}</p>{{ end }}
+            {{ with .link }}<a class="botanical-cv-link" href="https://{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>{{ end }}
+            {{ with .notes }}<ul class="botanical-cv-notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        </div>
+    </article>
+    {{ end }}
+</div>

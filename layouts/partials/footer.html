@@ -1,10 +1,7 @@
-<footer class="footer footer-center p-10 bg-secondary text-secondary-content rounded">
+<footer class="botanical-footer">
     <aside>
-        <p>made with <a href="https://gohugo.io" class="link link-hover">Hugo</a>,
-            <a href="https://tailwindcss.com" class="link link-hover">TailwindCSS</a> and
-            <a href="https://daisyui.com/" class="link link-hover">DaisyUI</a>
-        </p>
+        <p>made with <a href="https://gohugo.io">Hugo</a> and <a href="https://tailwindcss.com">TailwindCSS</a>.</p>
         <p>{{ .Site.Copyright }}</p>
-        {{ if .Site.Params.Impressum }}<a class="link" href="/{{ .Site.Params.Impressum }}">Impressum</a>{{ end }}
+        {{ if .Site.Params.Impressum }}<a href="/{{ .Site.Params.Impressum }}">Impressum</a>{{ end }}
     </aside>
 </footer>

@@ -1,41 +1,53 @@
 {{ define "main" }}
+<article class="botanical-cv">
+    <header class="botanical-cv-header">
+        <p class="botanical-cv-kicker">{{ hugo.Data.general.en.name | default .Site.Title }}</p>
+        <div class="botanical-cv-title-row">
+            <h1 class="botanical-cv-title">{{ .Title }}</h1>
+            {{ with .Site.Params.cv.download }}<a class="botanical-cv-download" href="{{ . }}" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>{{ end }}
+        </div>
+        {{ with .Site.Params.abstract }}<p class="botanical-cv-intro">{{ . }}</p>{{ end }}
+        {{ with .Content }}<div class="botanical-cv-content">{{ . }}</div>{{ end }}
+    </header>
 
-<article class="max-w-prose justify-self-center mx-auto mb-16 px-6 sm:px-4 md:px-0 space-y-2 mt-8">
-    <h1 class="text-4xl font-bold">
-        {{ .Title }}
-        <span class="ml-2"><a href="{{ .Site.Params.cv.download }}" target="_blank" class="tooltip tooltip-right" data-tip="CV download"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></a></span>
-    </h1>
+    <div class="botanical-cv-layout">
+        <aside class="botanical-cv-sidebar" aria-label="CV details">
+            {{ if .Site.Params.cv.general }}
+            <section class="botanical-cv-section">
+                <h2 class="botanical-cv-section-title">Contact</h2>
+                {{ partial "cv/general.html" . }}
+            </section>
+            {{ end }}
+            {{ if .Site.Params.cv.technical_skills }}
+            <section class="botanical-cv-section">
+                <h2 class="botanical-cv-section-title">Technical skills</h2>
+                {{ partial "cv/technical_skills.html" . }}
+            </section>
+            {{ end }}
+        </aside>
 
-    <article class="prose">
-        {{ .Site.Params.abstract }}
+        <div class="botanical-cv-main">
+            {{ if .Site.Params.cv.work_experience }}
+            <section class="botanical-cv-section">
+                <h2 class="botanical-cv-section-title">Employment</h2>
+                {{ partial "cv/work_experience.html" . }}
+            </section>
+            {{ end }}
 
-        {{ .Content }}
-    </article>
+            {{ if .Site.Params.cv.education }}
+            <section class="botanical-cv-section">
+                <h2 class="botanical-cv-section-title">Education</h2>
+                {{ partial "cv/education.html" . }}
+            </section>
+            {{ end }}
 
-    <div class="divider divider-primary"></div>
-
-    {{ if .Site.Params.cv.general }}
-        {{- partial "cv/general.html" . -}}
-    {{ end }}
-
-    {{ if .Site.Params.cv.work_experience }}
-    <div class="divider divider-secondary divider-start pt-6 pb-4"><h2 class="text-xl font-bold">Employment</h2></div>
-        {{- partial "cv/work_experience.html" . -}}
-    {{ end }}
-
-    {{ if .Site.Params.cv.education }}
-    <div class="divider divider-primary divider-start pt-6 pb-4"><h2 class="text-xl font-bold">Education</h2></div>
-        {{- partial "cv/education.html" . -}}
-    {{ end }}
-
-    {{ if .Site.Params.cv.projects }}
-    <div class="divider divider-secondary divider-start pt-6 pb-4"><h2 class="text-xl font-bold">Projects</h2></div>
-        {{- partial "cv/projects.html" . -}}
-    {{ end }}
-
-    {{ if .Site.Params.cv.technical_skills }}
-    <div class="divider divider-primary divider-start pt-6 pb-4"><h2 class="text-xl font-bold">Technical Skills</h2></div>
-        {{- partial "cv/technical_skills.html" . -}}
-    {{ end }}
+            {{ if .Site.Params.cv.projects }}
+            <section class="botanical-cv-section">
+                <h2 class="botanical-cv-section-title">Projects</h2>
+                {{ partial "cv/projects.html" . }}
+            </section>
+            {{ end }}
+        </div>
+    </div>
 </article>
 {{ end }}

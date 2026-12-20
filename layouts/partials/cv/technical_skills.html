@@ -1,11 +1,10 @@
-<ul>
-    {{ if .Site.Data.technical_skills.en }}
-    {{ range $key, $value := .Site.Data.technical_skills.en }}
-    <li><span class="font-semibold">{{ $key | humanize }}: </span>
-        {{ $len := len $value }}
-        {{ range $i, $e :=  $value }} 
-        {{ $e }}{{ if ne (add $i 1) $len }},{{ end }}
-        {{ end }}
-    </li>
-    {{ end }} {{ end }}
-</ul>
+{{ $skills := hugo.Data.technical_skills.en }}
+<dl class="botanical-cv-skills">
+    {{ range $key, $value := $skills }}
+    {{ $length := len $value }}
+    <div>
+        <dt>{{ $key | humanize }}</dt>
+        <dd>{{ range $i, $skill := $value }}{{ $skill }}{{ if ne (add $i 1) $length }}, {{ end }}{{ end }}</dd>
+    </div>
+    {{ end }}
+</dl>

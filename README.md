@@ -2,12 +2,12 @@
 
 ![Screenshot of the home page](https://raw.githubusercontent.com/Ruberhauptmann/sunflower/main/images/screenshot.png)
 
-**Sunflower** is a clean and vibrant Hugo theme that combines the flexibility of **TailwindCSS** and **DaisyUI** to deliver a visually appealing site. It’s optimized for showcasing resumes, projects, and lecture notes, with a striking full-screen landing page.
+**Sunflower** is a clean and vibrant Hugo theme built with **TailwindCSS** to deliver a visually appealing site. It’s optimized for showcasing resumes and projects, with a striking full-screen landing page.
 
 ## Key Features
 
 - **Resume Page**: Easily renders structured data from YAML files into a professional CV.
-- **Project & Lecture Note Pages**: Dedicated sections to showcase projects and lecture materials.
+- **Project Pages**: Dedicated sections to showcase projects.
 - **Full-Screen Hero**: A customizable landing page with social media icons.
 
 ## Getting Started
@@ -88,10 +88,6 @@ name = "Blog"
 url = "/blog"
 weight = -110
 [[menu.main]]
-name = "Lecture Notes"
-url = "/lecture-notes"
-weight = -100
-[[menu.main]]
 name = "About"
 url = "/about"
 weight = 0
@@ -157,10 +153,9 @@ date = ['date_finished', ':default']
 
 ## Archetypes
 
-Easily create new content for projects and lecture notes with the following commands:
+Easily create new project content with the following command:
 
 ```bash
-hugo new content/lecture-notes/post1/index.md
 hugo new content/projects/post1/index.md
 ```
 

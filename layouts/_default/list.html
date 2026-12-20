@@ -1,32 +1,26 @@
 {{ define "main" }}
 
-<article class="max-w-screen-lg mx-auto my-5 px-4 sm:px-6">
-    <article class="max-w-prose mx-auto prose pb-2">
+<article class="max-w-screen-lg mx-auto my-5 px-4 sm:px-6 botanical-list">
+    <article class="max-w-prose mx-auto prose pb-2 botanical-list-header">
         <h1>{{ .Title }}</h1>
         {{ .Content }}
     </article>
 
-    <div class="divider divider-primary"></div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2">
+    <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
         {{ range $index, $element := .Paginator.Pages }}
         {{ if $element.Params.image }}
-        {{  $image := (.Resources.Get .Params.image).Resize "x384 q100 webp" }}
-        <div class="card bg-secondary shadow-xl">
-            <div class="card-body w-full text-secondary-content flex flex-col justify-between p-4">
-                <div>
-                    {{ partial "postmeta.html" $element }}
-                </div>
-                <figure class="w-full p-0 md:p-2"><img class="border-primary border-2 object-cover w-full h-64 rounded-xl" loading="lazy" src="{{ $image.Permalink }}" alt="Preview" /></figure>
+        {{ $image := ($element.Resources.Get $element.Params.image).Resize "800x q85 webp" }}
+        <div class="botanical-post-card">
+            <div class="botanical-card-body">
+                <div>{{ partial "postmeta.html" $element }}</div>
+                <figure class="botanical-post-figure"><img class="botanical-post-image" loading="lazy" src="{{ $image.RelPermalink }}" alt="{{ $element.Title }}" /></figure>
             </div>
         </div>
         {{ else }}
-        <div class="card bg-secondary shadow-xl">
-            <div class="card-body w-full text-secondary-content p-4">
-                <div>
-                    {{ partial "postmeta.html" $element }}
-                </div>
-                <p class="line-clamp-2 text-justify">{{ $element.Summary }}</p>
+        <div class="botanical-post-card">
+            <div class="botanical-card-body">
+                <div>{{ partial "postmeta.html" $element }}</div>
+                <p class="line-clamp-2 text-justify botanical-summary">{{ $element.Summary }}</p>
             </div>
         </div>
         {{ end }}
@@ -34,13 +28,13 @@
     </div>
 
     {{ if or (.Paginator.HasPrev) (.Paginator.HasNext) }}
-    <div class="flex justify-center mt-4">
-        <div class="join grid grid-cols-2 gap-2 w-40">
+    <div class="botanical-pagination">
+        <div class="botanical-pagination-links">
             {{ if .Paginator.HasPrev }}
-            <a role="button" class="join-item btn btn-outline btn-primary" href="{{ .Permalink }}page/{{ .Paginator.Prev.PageNumber }}/">Newer</a>
+            <a class="botanical-pagination-link" href="{{ .Permalink }}page/{{ .Paginator.Prev.PageNumber }}/">Newer</a>
             {{ end }}
             {{ if .Paginator.HasNext }}
-            <a role="button" class="join-item btn btn-outline btn-primary" href="{{ .Permalink }}page/{{ .Paginator.Next.PageNumber }}/">Older</a>
+            <a class="botanical-pagination-link" href="{{ .Permalink }}page/{{ .Paginator.Next.PageNumber }}/">Older</a>
             {{ end }}
         </div>
     </div>

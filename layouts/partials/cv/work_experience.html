@@ -1,43 +1,32 @@
-<ul>
-    {{ if .Site.Data.work_experience.en.current }}
-    {{ range sort .Site.Data.work_experience.en.current "startdate" "desc" }}
-    <li class="my-2">
-        <ul>
-            <li><span class="font-light">since {{ time.Format "01/2006" .startdate }}</span></li>
-            <li><span class="font-semibold">{{ .position }}</span>, {{ .company }} ({{ .location }})</li>
-            {{ if .achievements }}
-            <li>
-                <div class="w-full">
-                    <ul class="list-disc list-inside">
-                        {{ range .achievements }}
-                        <li>{{ . }}</li>
-                        {{ end }}
-                    </ul>
-                </div>
-            </li>
-            {{ end }}
-        </ul>
-    </li>
-    {{ end }} {{ end }}
+{{ $work := hugo.Data.work_experience.en }}
+<div class="botanical-cv-entries">
+    {{ if $work.current }}
+        {{ range sort $work.current "startdate" "desc" }}
+        <article class="botanical-cv-entry">
+            <div class="botanical-cv-date">
+                <time datetime="{{ time.Format "2006-01" .startdate }}">{{ time.Format "Jan 2006" .startdate }}</time> — Present
+            </div>
+            <div class="botanical-cv-entry-body">
+                <h3>{{ .position }}</h3>
+                <p class="botanical-cv-entry-place">{{ .company }}{{ with .location }} · {{ . }}{{ end }}</p>
+                {{ with .achievements }}<ul class="botanical-cv-notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+            </div>
+        </article>
+        {{ end }}
+    {{ end }}
 
-    {{ if .Site.Data.work_experience.en.former }}
-    {{ range sort .Site.Data.work_experience.en.former "enddate" "desc" }}
-    <li class="my-2">
-        <ul>
-            <li><span class="font-light">{{ time.Format "01/2006" .startdate }} - {{ time.Format "01/2006" .enddate }}</span></li>
-            <li>{{ .position }}, {{ .company }} ({{ .location }})</li>
-            {{ if .achievements }}
-            <li>
-                <div class="w-full">
-                    <ul class="list-disc list-inside">
-                        {{ range .achievements }}
-                        <li>{{ . }}</li>
-                        {{ end }}
-                    </ul>
-                </div>
-            </li>
-            {{ end }}
-        </ul>
-    </li>
-    {{ end }} {{ end }}
-</ul>
+    {{ if $work.former }}
+        {{ range sort $work.former "enddate" "desc" }}
+        <article class="botanical-cv-entry">
+            <div class="botanical-cv-date">
+                <time datetime="{{ time.Format "2006-01" .startdate }}">{{ time.Format "Jan 2006" .startdate }}</time> — <time datetime="{{ time.Format "2006-01" .enddate }}">{{ time.Format "Jan 2006" .enddate }}</time>
+            </div>
+            <div class="botanical-cv-entry-body">
+                <h3>{{ .position }}</h3>
+                <p class="botanical-cv-entry-place">{{ .company }}{{ with .location }} · {{ . }}{{ end }}</p>
+                {{ with .achievements }}<ul class="botanical-cv-notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+            </div>
+        </article>
+        {{ end }}
+    {{ end }}
+</div>

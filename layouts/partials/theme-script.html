@@ -1,0 +1,72 @@
+<script>
+(function () {
+    const storageKey = "sunflower-theme";
+    const root = document.documentElement;
+    const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    const colors = { light: "#f6f3ea", dark: "#151b17" };
+
+    function getStoredTheme() {
+        try {
+            const value = window.localStorage.getItem(storageKey);
+            return value === "light" || value === "dark" ? value : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    let preferredTheme = getStoredTheme();
+
+    function updateToggle(isDark) {
+        const nextTheme = isDark ? "light" : "dark";
+        document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+            button.setAttribute("aria-pressed", String(isDark));
+            button.setAttribute("aria-label", "Switch to " + nextTheme + " mode");
+            button.setAttribute("title", "Switch to " + nextTheme + " mode");
+            const label = button.querySelector("[data-theme-label]");
+            if (label) label.textContent = isDark ? "Light" : "Dark";
+        });
+    }
+
+    function applyTheme(theme, persist) {
+        const isDark = theme === "dark";
+        root.dataset.theme = isDark ? "dark" : "sunflower";
+        root.style.colorScheme = isDark ? "dark" : "light";
+
+        if (persist) {
+            preferredTheme = theme;
+            try {
+                window.localStorage.setItem(storageKey, theme);
+            } catch (error) {
+                // The toggle still works when storage is unavailable.
+            }
+        }
+
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", isDark ? colors.dark : colors.light);
+        updateToggle(isDark);
+    }
+
+    applyTheme(preferredTheme || (media && media.matches ? "dark" : "light"), false);
+
+    function followSystemPreference(event) {
+        if (!preferredTheme) applyTheme(event.matches ? "dark" : "light", false);
+    }
+
+    if (media) {
+        if (media.addEventListener) media.addEventListener("change", followSystemPreference);
+        else if (media.addListener) media.addListener(followSystemPreference);
+    }
+
+    function initializeToggle() {
+        applyTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+        document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+            });
+        });
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializeToggle);
+    else initializeToggle();
+})();
+</script>

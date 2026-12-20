@@ -1,34 +1,12 @@
-<div class="grid grid-cols-1">
-
-    {{ if .Site.Data.general.en.website }}
-    <div class="flex">
-        <div class="w-1/6 text-right mr-3">
-            Website
-        </div>
-        <div class="w-5/6">
-            <a href="https://{{ .Site.Data.general.en.website }}" class="link" target="_blank">{{ .Site.Data.general.en.website }}</a>
-        </div>
-    </div>
+{{ $general := hugo.Data.general.en }}
+<dl class="botanical-cv-contact">
+    {{ with $general.website }}
+    <div><dt>Web</dt><dd><a href="https://{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></dd></div>
     {{ end }}
-
-    {{ if .Site.Data.general.en.email }}
-    <div class="flex">
-        <div class="w-1/6 text-right mr-3">
-            Email</div>
-        <div class="w-5/6">
-            <a href="mailto:{{ .Site.Data.general.en.email }}" class="link">{{ .Site.Data.general.en.email }}</a>
-        </div>
-    </div>
+    {{ with $general.email }}
+    <div><dt>Email</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>
     {{ end }}
-
-    {{ range $name, $url := .Site.Data.general.en.other_links }}
-    <div class="flex">
-        <div class="w-1/6 text-right mr-3">
-            {{ $name }}
-        </div>
-        <div class="w-5/6">
-            <a href="https://{{ $url }}" class="link" target="_blank">{{ $url }}</a>
-        </div>
-    </div>
+    {{ range $name, $url := $general.other_links }}
+    <div><dt>{{ $name }}</dt><dd><a href="https://{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $url }}</a></dd></div>
     {{ end }}
-</div>
+</dl>
