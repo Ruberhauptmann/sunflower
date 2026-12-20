@@ -9,7 +9,7 @@
     --paper: #f6f3ea;
     --paper-deep: #e8ecdf;
     --ink: #293229;
-    --muted: #70776a;
+    --muted: #687060;
     --line: #cbd1bd;
     --accent: #c28b36;
     --accent-dark: #7b5a25;
@@ -17,6 +17,7 @@
     --heading: #35432f;
     --footer-bg: #35432f;
     --footer-fg: #f6f3ea;
+    --footer-accent: #d8aa5f;
     --hero-overlay: rgba(229, 234, 220, .82);
     --sage-pale: #e5eadc;
     --sage-deep: #a8b39a;
@@ -38,6 +39,7 @@
     --heading: #b7c4a9;
     --footer-bg: #0e1510;
     --footer-fg: #edf0e6;
+    --footer-accent: #d8aa5f;
     --hero-overlay: rgba(21, 27, 23, .84);
     --sage-pale: #26332a;
     --sage-deep: #a8b39a;
@@ -58,6 +60,7 @@
         --heading: #b7c4a9;
         --footer-bg: #0e1510;
         --footer-fg: #edf0e6;
+        --footer-accent: #d8aa5f;
         --hero-overlay: rgba(21, 27, 23, .84);
         --sage-pale: #26332a;
         --sage-deep: #a8b39a;
@@ -883,7 +886,7 @@ body.botanical-site {
 }
 
 .botanical-footer a:hover {
-    color: var(--accent);
+    color: var(--footer-accent);
 }
 
 .botanical-bgg-header,
