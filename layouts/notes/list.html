@@ -6,6 +6,10 @@
     </header>
 
     {{ $notes := .Pages.ByDate.Reverse }}
+    {{ if ne .Params.taxonomy_overview false }}
+    {{ partial "taxonomy-overview.html" (dict "page" . "pages" $notes) }}
+    {{ end }}
+
     {{ if $notes }}
     <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
         {{ range $notes }}

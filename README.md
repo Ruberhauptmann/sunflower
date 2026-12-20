@@ -145,6 +145,15 @@ The rest of the note.
 
 For `download`, place the file next to the note's `index.md` (for example, `content/notes/example-note/slides.pdf`). The download link uses the page resource when available.
 
+The notes index includes a collapsible overview of categories, tags, and series, with links and counts limited to the notes in that list. Set `taxonomy_overview = false` in `content/notes/_index.md` to disable it. Other list pages can opt in with `taxonomy_overview = true` in their section's `_index.md` frontmatter:
+
+```toml
++++
+title = "Projects"
+taxonomy_overview = true
++++
+```
+
 Add `notes` to `homepageSections` to show the four newest notes on the homepage. The section links to `/notes/` and is omitted when the site has no notes:
 
 ```toml

@@ -1,0 +1,47 @@
+{{- $page := .page -}}
+{{- $pages := .pages -}}
+{{- if $pages -}}
+    {{- $hasTerms := false -}}
+    {{- range $taxonomyName, $terms := $page.Site.Taxonomies -}}
+        {{- range $terms -}}
+            {{- if intersect $pages .Pages -}}
+                {{- $hasTerms = true -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if $hasTerms }}
+<details class="botanical-taxonomy-overview">
+    <summary class="botanical-taxonomy-overview-toggle">
+        <span>Browse by category, tag, or series</span>
+        <span class="botanical-taxonomy-overview-icon" aria-hidden="true">+</span>
+    </summary>
+    <div class="botanical-taxonomy-overview-content">
+        <p class="botanical-taxonomy-overview-intro">Explore the collection by its taxonomies. Counts include only the pages in this list.</p>
+        <div class="botanical-taxonomy-groups">
+            {{ range $taxonomyName, $terms := $page.Site.Taxonomies }}
+                {{ $groupHasTerms := false }}
+                {{ range $terms }}
+                    {{ if intersect $pages .Pages }}{{ $groupHasTerms = true }}{{ end }}
+                {{ end }}
+                {{ if $groupHasTerms }}
+                <section class="botanical-taxonomy-group">
+                    <h2 class="botanical-taxonomy-group-title">{{ $taxonomyName | humanize }}</h2>
+                    <ul class="botanical-taxonomy-terms">
+                        {{ range $terms }}
+                            {{ $matchingPages := intersect $pages .Pages }}
+                            {{ if $matchingPages }}
+                            <li class="botanical-taxonomy-term">
+                                <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+                                <span class="botanical-taxonomy-count">{{ len $matchingPages }} {{ if eq (len $matchingPages) 1 }}page{{ else }}pages{{ end }}</span>
+                            </li>
+                            {{ end }}
+                        {{ end }}
+                    </ul>
+                </section>
+                {{ end }}
+            {{ end }}
+        </div>
+    </div>
+</details>
+    {{- end -}}
+{{- end -}}
