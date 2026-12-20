@@ -1,11 +1,20 @@
 {{ define "main" }}
+{{- $contentBaseName := "" -}}
+{{- with .File }}{{ $contentBaseName = .ContentBaseName }}{{ end -}}
+{{- if eq $contentBaseName "about" -}}
+    {{- partial "page/about.html" . -}}
+{{- else if eq $contentBaseName "impressum" -}}
+    {{- partial "page/impressum.html" . -}}
+{{- else -}}
 <article class="max-w-prose justify-self-center mx-auto mb-16 px-6 sm:px-4 md:px-0 space-y-2 mt-8 botanical-single">
     <article class="botanical-single-meta">
         {{ partial "postmeta.html" . }}
+        {{ partial "project-links.html" . }}
     </article>
 
     <article class="prose botanical-prose">
         {{ .Content }}
     </article>
 </article>
+{{- end -}}
 {{ end }}

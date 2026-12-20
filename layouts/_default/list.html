@@ -7,23 +7,8 @@
     </article>
 
     <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
-        {{ range $index, $element := .Paginator.Pages }}
-        {{ if $element.Params.image }}
-        {{ $image := ($element.Resources.Get $element.Params.image).Resize "800x q85 webp" }}
-        <div class="botanical-post-card">
-            <div class="botanical-card-body">
-                <div>{{ partial "postmeta.html" $element }}</div>
-                <figure class="botanical-post-figure"><img class="botanical-post-image" loading="lazy" src="{{ $image.RelPermalink }}" alt="{{ $element.Title }}" /></figure>
-            </div>
-        </div>
-        {{ else }}
-        <div class="botanical-post-card">
-            <div class="botanical-card-body">
-                <div>{{ partial "postmeta.html" $element }}</div>
-                <p class="line-clamp-2 text-justify botanical-summary">{{ $element.Summary }}</p>
-            </div>
-        </div>
-        {{ end }}
+        {{ range .Paginator.Pages }}
+        {{ partial "project-card.html" . }}
         {{ end }}
     </div>
 

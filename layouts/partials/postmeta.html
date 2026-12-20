@@ -24,11 +24,12 @@
     </div>
     {{ end }}
 
-    {{ if .Params.link }}
-    <p class="botanical-post-reference"><a href="{{ .Params.link }}" target="_blank" rel="noopener noreferrer">Reference ↗</a></p>
-    {{ end }}
-
     {{ if .Params.download }}
-    <p class="botanical-post-reference"><a href="{{ .Permalink }}{{ .Params.download }}">{{ .Params.download }}</a></p>
+    {{ $download := .Params.download }}
+    {{ with .Resources.Get $download }}
+    <p class="botanical-post-reference"><a href="{{ .RelPermalink }}" download>{{ $download }}</a></p>
+    {{ else }}
+    <p class="botanical-post-reference"><a href="{{ $.RelPermalink }}{{ $download }}" download>{{ $download }}</a></p>
+    {{ end }}
     {{ end }}
 </div>

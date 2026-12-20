@@ -1,7 +1,9 @@
+{{- $year := printf "%d" now.Year -}}
+{{- $copyright := .Site.Copyright | default (printf "Copyright © %s %s" $year .Site.Title) -}}
 <footer class="botanical-footer">
     <aside>
         <p>made with <a href="https://gohugo.io">Hugo</a> and <a href="https://tailwindcss.com">TailwindCSS</a>.</p>
-        <p>{{ .Site.Copyright }}</p>
-        {{ if .Site.Params.Impressum }}<a href="/{{ .Site.Params.Impressum }}">Impressum</a>{{ end }}
+        <p>{{ replaceRE `\b\d{4}\b` $year $copyright }}</p>
+        {{ with .Site.Params.impressum }}<a href="{{ . | relURL }}">Impressum</a>{{ end }}
     </aside>
 </footer>

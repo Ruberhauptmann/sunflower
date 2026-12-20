@@ -1,3 +1,12 @@
-{{ range .Site.Menus.main.Sort }}
-<li><a href="{{ .URL | relLangURL }}" id="{{ .Name }}">{{ .Name }}</a></li>
-{{ end }}
+{{- $currentPage := . -}}
+{{- range $currentPage.Site.Menus.main.Sort -}}
+    {{- $itemURL := .URL | relLangURL -}}
+    {{- $currentURL := $currentPage.RelPermalink -}}
+    {{- $isActive := eq $itemURL $currentURL -}}
+    {{- if not $isActive -}}
+        {{- $itemPrefix := printf "%s/" (strings.TrimSuffix "/" $itemURL) -}}
+        {{- $currentPrefix := printf "%s/" (strings.TrimSuffix "/" $currentURL) -}}
+        {{- $isActive = and (ne $itemURL "/") (ne $itemURL "") (strings.HasPrefix $currentPrefix $itemPrefix) -}}
+    {{- end -}}
+<li><a href="{{ $itemURL }}" id="{{ .Name | urlize }}"{{ if $isActive }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
+{{- end -}}

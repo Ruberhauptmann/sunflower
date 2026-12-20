@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang='{{ .Site.Language.Locale }}'>
+<html lang="{{ .Site.Language.Lang | default .Site.Language.Locale }}">
 {{ partial "head.html" . }}
 
 <body class="botanical-site">
+<a class="botanical-skip-link" href="#main-content">Skip to content</a>
 {{- partial "dev/dev-tools.html" . -}}
 {{- partial "header.html" . -}}
-        <main class="relative">
+        <main id="main-content" class="relative" tabindex="-1">
             <div class="max-w-[100vw] min-h-screen pb-16">
                 {{- block "main" . }}{{- end }}
             </div>

@@ -1,0 +1,9 @@
+{{- $url := . -}}
+{{- if $url -}}
+    {{- if strings.HasPrefix $url "//" -}}
+        {{- $url = printf "https:%s" $url -}}
+    {{- else if not (or (strings.HasPrefix $url "http://") (strings.HasPrefix $url "https://") (strings.HasPrefix $url "mailto:") (strings.HasPrefix $url "tel:") (strings.HasPrefix $url "/") (strings.HasPrefix $url "#")) -}}
+        {{- $url = printf "https://%s" $url -}}
+    {{- end -}}
+{{- end -}}
+{{- return $url -}}

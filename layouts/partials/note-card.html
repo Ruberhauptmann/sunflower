@@ -1,0 +1,7 @@
+{{- $note := . -}}
+<article class="botanical-post-card botanical-note-card">
+    <div class="botanical-card-body">
+        <div>{{ partial "postmeta.html" $note }}</div>
+        <div class="line-clamp-3 botanical-summary">{{ $note.Summary }}</div>
+    </div>
+</article>

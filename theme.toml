@@ -1,11 +1,12 @@
 name = "Sunflower"
 license = "MIT"
 licenselink = "https://github.com/Ruberhauptmann/sunflower/raw/refs/heads/main/LICENSE"
-description = "A hugo theme using tailwindcss"
+description = "A responsive Hugo theme for CVs and projects, built with TailwindCSS"
+min_version = "0.120.0"
 
 homepage = "https://github.com/Ruberhauptmann/sunflower"
-tags = ["Responsive"]
-features = []
+tags = ["Responsive", "CV", "Projects", "TailwindCSS"]
+features = ["Project cards", "SEO metadata", "Print styles", "Accessible navigation"]
 
 [author]
   name = "Tjark Sievers"

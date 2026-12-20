@@ -1,4 +1,5 @@
 /node_modules
+/assets/css/styles.compiled.css
 /exampleSite/public
 /exampleSite/hugo_stats.json
 .idea/

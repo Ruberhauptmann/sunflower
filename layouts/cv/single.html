@@ -1,7 +1,8 @@
 {{ define "main" }}
+{{ $general := partial "cv/data.html" (dict "site" .Site "name" "general") }}
 <article class="botanical-cv">
     <header class="botanical-cv-header">
-        <p class="botanical-cv-kicker">{{ hugo.Data.general.en.name | default .Site.Title }}</p>
+        <p class="botanical-cv-kicker">{{ $general.name | default .Site.Title }}</p>
         <div class="botanical-cv-title-row">
             <h1 class="botanical-cv-title">{{ .Title }}</h1>
             {{ with .Site.Params.cv.download }}<a class="botanical-cv-download" href="{{ . }}" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>{{ end }}

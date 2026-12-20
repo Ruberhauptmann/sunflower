@@ -1,12 +1,14 @@
-{{ $general := hugo.Data.general.en }}
+{{ $general := partial "cv/data.html" (dict "site" .Site "name" "general") }}
 <dl class="botanical-cv-contact">
     {{ with $general.website }}
-    <div><dt>Web</dt><dd><a href="https://{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></dd></div>
+    {{ $url := partial "external_url.html" . }}
+    <div><dt>Web</dt><dd><a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></dd></div>
     {{ end }}
     {{ with $general.email }}
     <div><dt>Email</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>
     {{ end }}
     {{ range $name, $url := $general.other_links }}
-    <div><dt>{{ $name }}</dt><dd><a href="https://{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $url }}</a></dd></div>
+    {{ $normalizedURL := partial "external_url.html" $url }}
+    <div><dt>{{ $name | humanize }}</dt><dd><a href="{{ $normalizedURL }}" target="_blank" rel="noopener noreferrer">{{ $url }}</a></dd></div>
     {{ end }}
 </dl>

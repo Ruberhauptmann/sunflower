@@ -13,10 +13,12 @@
             {{ end }}
             <div class="botanical-hero-text">
                 <h1 class="botanical-hero-title">{{ .Site.Title }}</h1>
-                <p class="botanical-hero-abstract">{{ .Site.Params.Abstract }}</p>
+                <p class="botanical-hero-abstract">{{ .Site.Params.abstract }}</p>
                 <ul class="botanical-social-links">
                     {{ if .Site.Params.social.email.link }}<li><a href="mailto:{{ .Site.Params.social.email.link }}">Email</a></li>{{ end }}
                     {{ if .Site.Params.social.github.link }}<li><a href="{{ .Site.Params.social.github.link }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>{{ end }}
+                    {{ if .Site.Params.social.orcid.link }}<li><a href="{{ .Site.Params.social.orcid.link }}" target="_blank" rel="noopener noreferrer">ORCID</a></li>{{ end }}
+                    {{ if .Site.Params.social.gitlab.link }}<li><a href="{{ .Site.Params.social.gitlab.link }}" target="_blank" rel="noopener noreferrer">GitLab</a></li>{{ end }}
                     {{ if .Site.Params.social.linkedin.link }}<li><a href="{{ .Site.Params.social.linkedin.link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>{{ end }}
                     {{ if .Site.Params.social.bgg.link }}<li><a href="{{ .Site.Params.social.bgg.link }}" target="_blank" rel="noopener noreferrer">BoardGameGeek</a></li>{{ end }}
                     {{ if .Site.Params.cv.download }}<li><a href="{{ .Site.Params.cv.download }}" target="_blank" rel="noopener noreferrer">Download CV</a></li>{{ end }}
@@ -29,29 +31,38 @@
 
 {{ if in .Site.Params.homepageSections "posts" }}
 <article class="max-w-screen-lg mx-auto my-5 px-6 botanical-posts">
-    <h2 class="text-3xl font-bold botanical-section-title">Recent posts</h2>
+    <h2 class="text-3xl font-bold botanical-section-title">{{ .Site.Params.posts_title | default "Recent posts" }}</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
         {{ $paginator := .Paginate (where site.RegularPages "Type" "in" site.Params.mainSections) 6 }}
-        {{ range $index, $element := $paginator.Pages }}
-        {{ if $element.Params.image }}
-        {{ $image := ($element.Resources.Get $element.Params.image).Resize "800x q85 webp" }}
-        <div class="botanical-post-card">
-            <div class="botanical-card-body">
-                <div>{{ partial "postmeta.html" $element }}</div>
-                <figure class="botanical-post-figure"><img class="botanical-post-image" loading="lazy" src="{{ $image.RelPermalink }}" alt="{{ $element.Title }}" /></figure>
-            </div>
-        </div>
-        {{ else }}
-        <div class="botanical-post-card">
-            <div class="botanical-card-body">
-                <div>{{ partial "postmeta.html" $element }}</div>
-                <p class="line-clamp-3 text-justify botanical-summary">{{ $element.Summary }}</p>
-            </div>
-        </div>
-        {{ end }}
+        {{ range $paginator.Pages }}
+        {{ partial "project-card.html" . }}
         {{ end }}
     </div>
 </article>
+{{ end }}
+
+{{ if in .Site.Params.homepageSections "notes" }}
+{{ $notes := where site.RegularPages "Section" "notes" }}
+{{ if $notes }}
+{{ $notes = $notes.ByDate.Reverse }}
+<article class="max-w-screen-lg mx-auto my-5 px-6 botanical-posts botanical-notes">
+    <div class="botanical-section-header">
+        <div>
+            <p class="botanical-section-kicker">Notes / Recent writing</p>
+            <h2 class="text-3xl font-bold botanical-section-title">{{ .Site.Params.notes_title | default "Recent notes" }}</h2>
+        </div>
+        {{ with site.GetPage "/notes" }}
+        <a class="botanical-section-link" href="{{ .RelPermalink }}">{{ $.Site.Params.notes_link_title | default "View all notes" }} ↗</a>
+        {{ end }}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
+        {{ range first 4 $notes }}
+        {{ partial "note-card.html" . }}
+        {{ end }}
+    </div>
+</article>
+{{ end }}
 {{ end }}
 
 {{ if in .Site.Params.homepageSections "boardgames" }}

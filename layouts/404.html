@@ -1,3 +1,17 @@
 {{ define "main" }}
-<h1 class="justify-self-center mx-auto mb-16 px-6 text-xl sm:px-4 md:px-0">404 - Page not found</h1>
+{{ $cvURL := .Site.Params.cv.url | default "/cv/" }}
+{{ $projectsURL := "/projects/" }}
+{{ with site.GetPage "/projects" }}{{ $projectsURL = .RelPermalink }}{{ end }}
+<article class="max-w-prose justify-self-center mx-auto mb-16 px-6 sm:px-4 md:px-0 mt-8 botanical-single botanical-404">
+    <header class="botanical-single-meta">
+        <p class="botanical-404-kicker">404 error</p>
+        <h1 class="botanical-post-title">Page not found</h1>
+        <p class="botanical-404-message">The page you requested does not exist or may have moved.</p>
+    </header>
+    <nav class="botanical-404-links" aria-label="Helpful links">
+        <a class="botanical-pagination-link" href="{{ $cvURL | relURL }}">Back to CV</a>
+        <a class="botanical-pagination-link" href="{{ $projectsURL | relURL }}">Browse projects</a>
+        <a class="botanical-pagination-link" href="{{ .Site.Home.RelPermalink }}">Home</a>
+    </nav>
+</article>
 {{ end }}

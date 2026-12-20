@@ -1,0 +1,21 @@
+{{- $page := . -}}
+{{- $image := "" -}}
+{{- with $page.Params.image -}}
+    {{- $imageName := . -}}
+    {{- with $page.Resources.Get $imageName -}}
+        {{- $image = .Resize "800x q85 webp" -}}
+    {{- end -}}
+{{- end -}}
+<article class="botanical-post-card">
+    <div class="botanical-card-body">
+        <div>{{ partial "postmeta.html" $page }}</div>
+        {{ if $image }}
+        <figure class="botanical-post-figure">
+            <img class="botanical-post-image" loading="lazy" decoding="async" src="{{ $image.RelPermalink }}" alt="{{ $page.Title }}">
+        </figure>
+        {{ else }}
+        <p class="line-clamp-3 text-justify botanical-summary">{{ $page.Summary }}</p>
+        {{ end }}
+        {{ partial "project-links.html" $page }}
+    </div>
+</article>

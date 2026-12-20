@@ -1,26 +1,82 @@
+{{- $page := . -}}
+{{- $contentBaseName := "" -}}
+{{- with $page.File }}{{ $contentBaseName = .ContentBaseName }}{{ end -}}
+{{- $noindex := or $page.Params.noindex (eq $page.Layout "impressum") (eq $contentBaseName "impressum") (eq $page.Kind "404") ($page.Scratch.Get "noindex") -}}
+{{- $title := $page.Title | default $page.Site.Title -}}
+{{- if $page.IsHome }}{{ $title = $page.Site.Title }}{{ end -}}
+{{- $description := $page.Description | default ($page.Summary | plainify) | default $page.Site.Params.abstract | default $page.Site.Params.description | default $page.Site.Title -}}
+{{- $description = strings.TrimSpace $description -}}
+{{- $canonical := $page.Permalink -}}
+{{- $image := "" -}}
+{{- with $page.Params.image -}}
+    {{- $imageName := . -}}
+    {{- with $page.Resources.Get $imageName -}}
+        {{- $image = .RelPermalink -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $image -}}
+    {{- with $page.Site.Params.hero -}}
+        {{- with resources.Get . -}}
+            {{- $image = .RelPermalink -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f6f3ea">
-    {{ partial "theme-script.html" . }}
-    <title>{{ block "title" . }}
-        {{- .Title }} - {{ .Site.Title -}}
-        {{ end }}</title>
-    {{- if .Description }}
-    <meta name="description" content="{{ .Description }}" />
-    {{ end -}}
-    {{- if .Keywords }}
-    <meta name="keywords" content="{{ delimit .Keywords " ," }}" />
-    {{ end -}}
-    {{- if .Params.Author }}
-    <meta name="author" content="{{ .Params.Author }}" />
-    {{ end -}}
+    {{ partial "theme-script.html" $page }}
+    <title>{{ block "title" $page }}
+        {{- if .IsHome -}}
+            {{- .Site.Title -}}
+        {{- else -}}
+            {{- .Title | default .Site.Title }} - {{ .Site.Title -}}
+        {{- end -}}
+    {{ end }}</title>
+    <meta name="description" content="{{ $description }}">
+    {{ if $page.Keywords }}
+    <meta name="keywords" content="{{ delimit $page.Keywords " ," }}">
+    {{ end }}
+    {{ with ($page.Params.Author | default $page.Site.Params.Author) }}
+    <meta name="author" content="{{ . }}">
+    {{ end }}
+    {{ if $noindex }}
+    <meta name="robots" content="noindex,nofollow">
+    {{ end }}
     {{ hugo.Generator }}
 
-    {{ partialCached "css.html" . }}
+    <link rel="canonical" href="{{ $canonical }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:type" content="{{ if or $page.IsHome (eq $page.Kind "page") }}website{{ else }}article{{ end }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:site_name" content="{{ $page.Site.Title }}">
+    <meta property="og:locale" content="{{ $page.Site.Language.Lang | default "en" }}">
+    {{ if $image }}
+    <meta property="og:image" content="{{ $image | absURL }}">
+    <meta property="og:image:alt" content="{{ $title }}">
+    {{ end }}
+    <meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    {{ if $image }}
+    <meta name="twitter:image" content="{{ $image | absURL }}">
+    <meta name="twitter:image:alt" content="{{ $title }}">
+    {{ end }}
 
-    {{ with resources.Get .Site.Params.Favicon }}
+    {{ $schemaType := "WebPage" }}
+    {{ if $page.IsHome }}{{ $schemaType = "WebSite" }}{{ end }}
+    {{ $schema := dict "@context" "https://schema.org" "@type" $schemaType "name" $title "url" $canonical "description" $description "isPartOf" (dict "@type" "WebSite" "name" $page.Site.Title "url" $page.Site.BaseURL) }}
+    <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+
+    {{ partial "css.html" $page }}
+    {{ $printStyles := resources.Get "css/print.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $printStyles.RelPermalink }}" media="print">
+
+    {{ with $page.Site.Params.Favicon }}
+        {{ with resources.Get . }}
         <link rel="apple-touch-icon" href="{{ .RelPermalink }}">
         <link rel="icon" href="{{ .RelPermalink }}">
+        {{ end }}
     {{ end }}
 </head>

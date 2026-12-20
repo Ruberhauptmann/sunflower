@@ -1,5 +1,7 @@
 +++
 title = "Impressum"
+layout = "impressum"
+type = "page"
 +++
 
 Leon N. Cooper

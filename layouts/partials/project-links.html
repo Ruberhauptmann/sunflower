@@ -1,0 +1,19 @@
+{{- $page := . -}}
+{{- $live := $page.Params.live_demo | default $page.Params.live | default $page.Params.demo | default $page.Params.project_url -}}
+{{- $source := $page.Params.source_code | default $page.Params.source | default $page.Params.repository | default $page.Params.repo | default $page.Params.github -}}
+{{- $link := $page.Params.link -}}
+{{- if or $live $source $link -}}
+<p class="botanical-post-links">
+    {{ with $live }}
+    <a class="botanical-post-link botanical-post-live" href="{{ partial "external_url.html" . }}" target="_blank" rel="noopener noreferrer">{{ $page.Params.live_label | default "Live demo" }} <span aria-hidden="true">↗</span></a>
+    {{ end }}
+    {{ with $source }}
+    <a class="botanical-post-link botanical-post-source" href="{{ partial "external_url.html" . }}" target="_blank" rel="noopener noreferrer">{{ $page.Params.source_label | default "Source code" }} <span aria-hidden="true">↗</span></a>
+    {{ end }}
+    {{ with $link }}
+        {{ if not (or (and $live (eq . $live)) (and $source (eq . $source))) }}
+        <a class="botanical-post-link botanical-post-reference" href="{{ partial "external_url.html" . }}" target="_blank" rel="noopener noreferrer">{{ $page.Params.link_label | default "Reference" }} <span aria-hidden="true">↗</span></a>
+        {{ end }}
+    {{ end }}
+</p>
+{{- end -}}

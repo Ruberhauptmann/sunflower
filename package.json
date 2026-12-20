@@ -6,6 +6,10 @@
     "repository": "https://github.com/dirkolbrich/hugo-theme-tailwindcss-starter",
     "author": "dirkolbrich <github@dirkolbrich.de>",
     "license": "MIT",
+    "scripts": {
+        "dev": "postcss assets/css/styles.css -o assets/css/styles.compiled.css --watch",
+        "build": "postcss assets/css/styles.css -o assets/css/styles.compiled.css --env production"
+    },
     "browserslist": [
         "last 1 version",
         "> 1%",

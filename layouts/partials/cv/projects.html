@@ -1,4 +1,4 @@
-{{ $projects := hugo.Data.projects.en }}
+{{ $projects := partial "cv/data.html" (dict "site" .Site "name" "projects") }}
 <div class="botanical-cv-entries">
     {{ range $projects }}
     <article class="botanical-cv-entry botanical-cv-entry-project">
@@ -6,7 +6,7 @@
             <h3>{{ .name }}</h3>
             {{ $technologies := .technologies }}
             {{ if $technologies }}<p class="botanical-cv-technologies">{{ range $i, $technology := $technologies }}{{ $technology }}{{ if ne (add $i 1) (len $technologies) }}, {{ end }}{{ end }}</p>{{ end }}
-            {{ with .link }}<a class="botanical-cv-link" href="https://{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>{{ end }}
+            {{ with .link }}{{ $url := partial "external_url.html" . }}<a class="botanical-cv-link" href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>{{ end }}
             {{ with .notes }}<ul class="botanical-cv-notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
         </div>
     </article>

@@ -1,4 +1,4 @@
-{{ $work := hugo.Data.work_experience.en }}
+{{ $work := partial "cv/data.html" (dict "site" .Site "name" "work_experience") }}
 <div class="botanical-cv-entries">
     {{ if $work.current }}
         {{ range sort $work.current "startdate" "desc" }}

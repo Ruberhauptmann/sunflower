@@ -1,0 +1,33 @@
+{{- $version := strings.TrimPrefix "v" (printf "%s" hugo.Version) -}}
+{{- $versionParts := split $version "." -}}
+{{- $major := int (index $versionParts 0) -}}
+{{- $minor := int (index $versionParts 1) -}}
+{{- $useHugoData := or (gt $major 0) (and (eq $major 0) (ge $minor 156)) -}}
+{{- $allData := dict -}}
+{{- if $useHugoData -}}
+    {{- $allData = hugo.Data -}}
+{{- else -}}
+    {{- $allData = .site.Data -}}
+{{- end -}}
+{{- $data := index $allData .name -}}
+{{- $localized := dict -}}
+{{- if $data -}}
+    {{- $language := .site.Language.Lang -}}
+    {{- $localized = index $data $language -}}
+    {{- if not $localized -}}
+        {{- $baseLanguage := index (split $language "-") 0 -}}
+        {{- $localized = index $data $baseLanguage -}}
+    {{- end -}}
+    {{- if not $localized -}}
+        {{- $localized = index $data "en" -}}
+    {{- end -}}
+    {{- if not $localized -}}
+        {{- range $data -}}
+            {{- if not $localized -}}{{- $localized = . -}}{{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if not $localized -}}
+        {{- $localized = dict -}}
+    {{- end -}}
+{{- end -}}
+{{- return $localized -}}

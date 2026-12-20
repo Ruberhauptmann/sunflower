@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="max-w-screen-lg mx-auto my-5 px-4 sm:px-6 botanical-list botanical-notes-list">
+    <header class="max-w-prose mx-auto prose pb-2 botanical-list-header">
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+    </header>
+
+    {{ $notes := .Pages.ByDate.Reverse }}
+    {{ if $notes }}
+    <div class="grid grid-cols-1 md:grid-cols-2 grid-flow-row-dense gap-4 my-2 botanical-post-grid">
+        {{ range $notes }}
+        {{ partial "note-card.html" . }}
+        {{ end }}
+    </div>
+    {{ else }}
+    <p class="max-w-prose mx-auto prose">No public notes have been published yet.</p>
+    {{ end }}
+</article>
+{{ end }}

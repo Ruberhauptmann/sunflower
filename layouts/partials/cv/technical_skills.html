@@ -1,4 +1,4 @@
-{{ $skills := hugo.Data.technical_skills.en }}
+{{ $skills := partial "cv/data.html" (dict "site" .Site "name" "technical_skills") }}
 <dl class="botanical-cv-skills">
     {{ range $key, $value := $skills }}
     {{ $length := len $value }}

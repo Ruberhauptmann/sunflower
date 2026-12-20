@@ -1,0 +1,68 @@
+@page {
+    margin: 16mm;
+}
+
+html,
+body.botanical-site {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+.botanical-header,
+.botanical-footer,
+.botanical-skip-link,
+.botanical-theme-toggle,
+.botanical-nav-details,
+.botanical-cv-download,
+.botanical-post-links,
+.botanical-404-links {
+    display: none !important;
+}
+
+main,
+main > div,
+.botanical-single,
+.botanical-cv,
+.botanical-cv-header,
+.botanical-cv-layout,
+.botanical-cv-sidebar,
+.botanical-cv-main {
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.botanical-cv-layout,
+.botanical-cv-sidebar {
+    display: block !important;
+}
+
+.botanical-cv-sidebar {
+    margin-bottom: 24px !important;
+}
+
+.botanical-cv-section,
+.botanical-cv-entry,
+.botanical-cv-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.botanical-cv-entry {
+    grid-template-columns: 120px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 10px 0 !important;
+}
+
+.botanical-cv a,
+.botanical-site a {
+    color: #000 !important;
+    text-decoration: none !important;
+}
+
+.botanical-cv a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+}
